@@ -180,7 +180,7 @@ If the browser reports `ERR_CONNECTION_REFUSED`, forward the Service to a local 
 kubectl port-forward --address 127.0.0.1 service/flask-service 5002:80
 ```
 
-Then open [http://localhost:5002/](http://localhost:5002/). Stop forwarding with `Ctrl+C`. If local port `5002` is already in use, change the left side of the mapping (for example, `5003:80`) and open that port instead.
+Then open  [http://localhost:5002/](http://localhost:5002/). Stop forwarding with `Ctrl+C`. If local port `5002` is already in use, change the left side of the mapping (for example, `5003:80`) and open that port instead.
 
 ### Kubernetes troubleshooting commands
 
