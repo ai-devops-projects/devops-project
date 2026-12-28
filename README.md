@@ -176,11 +176,11 @@ http://localhost:30007/
 
 If the browser reports `ERR_CONNECTION_REFUSED`, forward the Service to a local port instead. Run this in PowerShell and leave that window open:
 
-```powershell--
-kubectl port-forward --address 127.0.0.1 service/flask-service 5001:80
+```powershell
+kubectl port-forward --address 127.0.0.1 service/flask-service 5002:80
 ```
 
-Then open [http://localhost:5001/](http://localhost:5001/). Stop forwarding with `Ctrl+C`. If local port `5001` is already in use, change the left side of the mapping (for example, `5002:80`) and open that port instead.
+Then open [http://localhost:5002/](http://localhost:5002/). Stop forwarding with `Ctrl+C`. If local port `5002` is already in use, change the left side of the mapping (for example, `5003:80`) and open that port instead.
 
 ### Kubernetes troubleshooting commands
 
@@ -227,12 +227,20 @@ To trigger deployment with a code change:
 
 ```powershell
 git status
-git add app.py templates static tests Dockerfile deployment.yaml service.yaml docker-compose.yml README.md .github/workflows/local-cicd.yml .dockerignore .gitignore
-git commit -m "Update Pocket Ledger"
+git add .github/workflows/local-cicd.yml deployment.yaml README.md
+git commit -m "Configure GHCR deployment"
 git push origin main
 ```
 
-The runner must be online when the workflow runs. A successful CI run means the workflow applied the Kubernetes configuration and waited for rollout completion.
+Add any other changed application files to the `git add` command before committing. The runner must be online when the workflow runs. Wait for the GitHub Actions workflow to succeed and complete the Deployment rollout before forwarding the Service.
+
+Run this in a separate PowerShell window and leave it open:
+
+```powershell
+kubectl port-forward --address 127.0.0.1 service/flask-service 5002:80
+```
+
+Open [http://localhost:5002/](http://localhost:5002/) in your browser. If port `5002` is already in use, choose another local port (for example, `5003:80`) and open that port instead.
 
 ## Updating and removing the Kubernetes app
 
