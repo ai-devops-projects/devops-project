@@ -27,7 +27,7 @@ spec:
     spec:
       containers:
         - name: flask-container
-          image: ghcr.io/govardhan-s/flask-k8s-app:latest
+          image: ghcr.io/ai-devops-projects/flask-k8s-app:latest
           env:
             - name: DATABASE_PATH
               value: /data/expenses.db
